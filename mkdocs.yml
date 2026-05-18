@@ -1,0 +1,61 @@
+site_name: OXFORDIA
+site_description: A Federated Data Ecosystem for Multi-Site Clinical Research
+site_url: https://oxfordia-project.github.io
+
+theme:
+  name: material
+  favicon: assets/images/favicon.png
+  logo: assets/images/favicon.png
+  palette:
+    - scheme: default
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - search.highlight
+    - search.suggest
+    - content.code.copy
+
+extra_css:
+  - stylesheets/extra.css
+
+nav:
+  - Overview: index.md
+  - How it works: how-it-works.md
+  - Deploy OXFORDIA: deploy.md
+  - Plugins:
+      - Installing Plugins: plugins/index.md
+      - Data Plugins: plugins/data-plugins.md
+      - Statistic Plugins: plugins/statistic-plugins.md
+  - Provide Data: provide-data.md
+  - Query OXFORDIA: query.md
+
+markdown_extensions:
+  - attr_list
+  - md_in_html
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - pymdownx.tabbed:
+      alternate_style: true
+  - tables
+  - toc:
+      permalink: true
