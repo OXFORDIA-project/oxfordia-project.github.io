@@ -41,6 +41,7 @@ nav:
       - Statistic Plugins: plugins/statistic-plugins.md
   - Provide Data: provide-data.md
   - Query OXFORDIA: query.md
+  - Team: team.md
 
 markdown_extensions:
   - attr_list
