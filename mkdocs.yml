@@ -42,6 +42,8 @@ nav:
   - Provide Data: provide-data.md
   - Query OXFORDIA: query.md
   - Team: team.md
+  - Code: code.md
+  - Whitepaper: whitepaper.md
 
 markdown_extensions:
   - attr_list
