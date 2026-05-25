@@ -21,12 +21,10 @@
 
 ---
 
-## Advisors*
+## Acknowledgements
 
 - Dr Gemma Fisher (Oxford Paediatrics)
 - Prof Laurent Servais (Oxford Paediatrics)
 - Prof Sir Nigel Shadbolt (Oxford Computer Science)
 - John Smith
 - Dr Georgia Stimpson (Oxford Paediatrics)
-
-\* Any errors are the responsibility of the core team.
