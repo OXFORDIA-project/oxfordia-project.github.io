@@ -17,7 +17,7 @@
 - Dr Rui Zhao (Oxford Computer Science)
 
 ### Project Management
-- Andy Yao (Oxford)
+- Andy Yao (Oxford Paediatrics)
 
 ---
 
