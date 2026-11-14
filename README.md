@@ -26,14 +26,20 @@ mkdocs.yml                        # Site configuration and nav
 requirements.txt                  # Python dependencies
 docs/
   index.md                        # Overview / home page
-  deploy.md                       # Deploying an OXFORDIA Node
-  provide-data.md                 # Loading data and authoring access rules
-  query.md                        # Querying from R
+  how-it-works.md                 # The problem, Statistic Access Rules, architecture
+  deploy.md                       # Deploying a node (Debian, Helm, Docker) and the identity provider
+  provide-data.md                 # Uploading data and reviewing Statistic Access Rules
+  query.md                        # Querying from R with the oxfordiar packages
   plugins/
-    index.md                      # Installing plugins
-    data-plugins.md               # Data Plugin reference
-    statistic-plugins.md          # Statistic Plugin reference
+    index.md                      # Plugins bundled with every node
+    data-plugins.md               # Data Plugin reference (Nemaline, Legacy Nemaline, Angelman)
+    statistic-plugins.md          # Statistic Plugin reference (Count, Mean, SD, Kaplan–Meier)
+  team.md, code.md, whitepaper.md
 ```
+
+Install commands, plugin lists and R APIs on these pages mirror the
+[OXFORDIA-node](https://github.com/OXFORDIA-project/OXFORDIA-node) README and
+package READMEs. When those change, update the matching page here.
 
 ## Adding or editing pages
 

@@ -11,26 +11,31 @@ But combining the data has historically been impossible. Each institution operat
 Each participating institution hosts its own **OXFORDIA Node**, holding its own data on-premise. A researcher declares a list of partner institutions to query and runs a statistical analysis from R. Raw patient records never leave the institution that owns them. What flows back to the researcher are aggregate results, combined client-side into a single answer.
 
 ```r
-library(oxfordia)
-library(solidauthr)
+library(oxfordiar)
+library(oxfordiar.data.nemaline)
+library(oxfordiar.stat.mean)
 
-auth <- solid_login(idp = "https://oxfordia.med.ox.ac.uk")
-
-targets <- oxfordia_targets(
-  oxford    = "https://oxfordia.med.ox.ac.uk/cohort/nemaline",
-  hacettepe = "https://oxfordia.hacettepe.edu.tr/cohort/nemaline",
-  partner3  = "https://oxfordia.partner3.edu/cohort/nemaline"
+auth <- ox_auth_solid(
+  issuer = "https://idp.med.ox.ac.uk/",
+  client_id = Sys.getenv("SOLID_CLIENT_ID"),
+  client_secret = Sys.getenv("SOLID_CLIENT_SECRET")
 )
 
-result <- oxfordia_mean(
-  targets    = targets,
-  auth       = auth,
-  graph_path = "BaselineAge"
+targets <- ox_targets(
+  ox_target("oxford",    "https://oxfordia.med.ox.ac.uk/nemaline/pilot.ttl"),
+  ox_target("hacettepe", "https://oxfordia.hacettepe.edu.tr/nemaline/pilot.ttl"),
+  ox_target("partner3",  "https://oxfordia.partner3.edu/nemaline/pilot.ttl")
 )
 
-result$value    # 21.6309888889
-result$n        # 180
-result$per_site # tibble: site, mean, count
+result <- ox_mean(
+  ox_nemaline_shortcut("BaselineAge"),
+  targets = targets,
+  auth = auth,
+  group_by = ox_nemaline_shortcut("CausativeGene")
+)
+
+result$data      # one row per gene: federated mean, count, contributing sites
+result$per_site  # the same breakdown for each site
 ```
 
 The researcher's experience is unremarkable — it looks like normal R. The federation, the authentication, the per-site access checks, and the SPARQL queries are all invisible.
@@ -44,7 +49,7 @@ Conventional access control can permit or deny a *file*. A site administrator us
 - **Grant read access** — the researcher can pull every record and compute anything they like, including things the site would prefer they did not.
 - **Deny read access** — the researcher gets nothing, including the aggregates the site would have been willing to share.
 
-There is no middle position. SAR closes that gap. An institution can publish a dataset and, in the same breath, declare that named external collaborators may compute means and Kaplan–Meier curves against specific fields with a minimum cohort size of 10, while no one — including those collaborators — may pull a single row of data.
+There is no middle position. SAR closes that gap. An institution can publish a dataset and, in the same breath, declare that named external collaborators may compute counts, means and Kaplan–Meier curves on specific fields, broken down only by approved variables such as causative gene, with at least 10 participants in every cell, while no one — including those collaborators — may pull a single row of data.
 
 ## Architecture
 
@@ -53,7 +58,7 @@ OXFORDIA is a network of peer nodes. There is no central server, no central data
 | Actor | Role |
 |---|---|
 | **Researcher** | Runs queries from R using their institutional identity |
-| **Sysadmin** | Deploys and operates an OXFORDIA Node |
+| **Sysadmin** | Deploys and operates an OXFORDIA Node and, optionally, an identity provider |
 | **Data administrator** | Loads datasets and authors Statistic Access Rules |
 
 ![Architecture diagram showing a researcher's R environment obtaining a token from an identity provider and dispatching queries to multiple partner Solid Servers](assets/images/general-architecture.png)
@@ -64,9 +69,9 @@ When a researcher runs a query:
 
 1. The R client obtains an identity token from the researcher's institutional identity provider.
 2. The token is presented to each target node.
-3. Each node independently verifies the identity and checks the query against its local Statistic Access Rules.
+3. Each node independently verifies the identity and checks the query, including any group-by variables, against its local Statistic Access Rule.
 4. If authorized, the node executes the query against its local triplestore.
-5. Post-query constraints are checked (e.g., `minCount` — if fewer records matched than the threshold, the result is withheld).
+5. Disclosure thresholds are checked (for example `minCount`). If too few records contributed, the result is withheld; for grouped results, small cells are suppressed and the rest released.
 6. Each site returns its local aggregate result and a count.
 7. The R client combines per-site results into a global statistic.
 
@@ -79,6 +84,6 @@ OXFORDIA is built on [Solid](https://solidproject.org/), RDF, and SPARQL — all
 ## Next steps
 
 - [Deploy an OXFORDIA Node](deploy.md)
-- [Install plugins](plugins/index.md)
+- [Explore the plugins](plugins/index.md)
 - [Load data and configure access rules](provide-data.md)
 - [Run queries from R](query.md)

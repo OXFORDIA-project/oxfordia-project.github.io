@@ -36,7 +36,7 @@ nav:
   - How it works: how-it-works.md
   - Deploy OXFORDIA: deploy.md
   - Plugins:
-      - Installing Plugins: plugins/index.md
+      - Overview: plugins/index.md
       - Data Plugins: plugins/data-plugins.md
       - Statistic Plugins: plugins/statistic-plugins.md
   - Provide Data: provide-data.md
